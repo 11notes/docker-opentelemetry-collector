@@ -6,7 +6,7 @@ dist:
   version: APP_VERSION
 
 receivers:
-  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver vAPP_VERSION
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver vRECEIVER_VERSION
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver vAPP_VERSION
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/syslogreceiver vAPP_VERSION
 

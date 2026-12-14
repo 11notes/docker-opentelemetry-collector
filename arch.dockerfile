@@ -40,7 +40,9 @@
   RUN set -ex; \
     cd ${BUILD_ROOT}; \
     mkdir -p ${BUILD_ROOT}/.dist; \
+    RECEIVER_VERSION=$(curl -fsSL https://proxy.golang.org/go.opentelemetry.io/collector/receiver/otlpreceiver/@latest | jq -r '.Version' | sed 's|v||'); \
     sed -i 's|APP_VERSION|'${APP_VERSION}'|g' ./${APP_OTEL_BUILD}.yml; \
+    sed -i 's|RECEIVER_VERSION|'${RECEIVER_VERSION}'|g' ./${APP_OTEL_BUILD}.yml; \
     builder --config ${APP_OTEL_BUILD}.yml; \
     mv ${BUILD_ROOT}/.dist/opentelemetry-collector* ${BUILD_ROOT}/.dist/opentelemetry-collector;
 
